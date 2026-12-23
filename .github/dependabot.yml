@@ -5,8 +5,20 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      composer-production:
+        dependency-type: production
+        patterns: ["*"]
+      composer-development:
+        dependency-type: development
+        patterns: ["*"]
+    labels: [dependencies, composer]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
+    labels: [dependencies, github-actions]
